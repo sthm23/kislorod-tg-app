@@ -1,10 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import {
-  Section,
-  Cell,
-  List,
   Spinner,
-  Placeholder,
   Button,
   SegmentedControl,
   Badge,
@@ -12,6 +8,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { apiService } from '@/services/api.service';
 import type { Order, OrderStatus } from '@/types/order';
+import './OrdersPage.css';
 
 export const OrdersPage: FC = () => {
   const navigate = useNavigate();
@@ -73,112 +70,104 @@ export const OrdersPage: FC = () => {
 
   if (loading) {
     return (
-      <Placeholder
-        header="Загрузка..."
-        description="Получаем список заказов"
-      >
+      <div className="orders-page__loader">
         <Spinner size="l" />
-      </Placeholder>
+      </div>
     );
   }
 
   if (error) {
     return (
-      <Placeholder
-        header="Ошибка"
-        description={error}
-      >
-        <Button size="m" onClick={loadOrders}>
-          Попробовать снова
-        </Button>
-      </Placeholder>
+      <div className="orders-page">
+        <div className="orders-page__empty">
+          <div className="orders-page__empty-title">Ошибка</div>
+          <div className="orders-page__empty-description">{error}</div>
+          <Button size="m" onClick={loadOrders}>
+            Попробовать снова
+          </Button>
+        </div>
+      </div>
     );
   }
 
   return (
-    <List>
-      <Section
-        header="Заказы"
-        footer={`Всего заказов: ${filteredOrders.length}`}
-      >
-        <Cell>
-          <SegmentedControl>
-            <SegmentedControl.Item
-              selected={filter === 'all'}
-              onClick={() => setFilter('all')}
-            >
-              Все
-            </SegmentedControl.Item>
-            <SegmentedControl.Item
-              selected={filter === 'active'}
-              onClick={() => setFilter('active')}
-            >
-              Активные
-            </SegmentedControl.Item>
-            <SegmentedControl.Item
-              selected={filter === 'reserved'}
-              onClick={() => setFilter('reserved')}
-            >
-              Броня
-            </SegmentedControl.Item>
-            <SegmentedControl.Item
-              selected={filter === 'closed'}
-              onClick={() => setFilter('closed')}
-            >
-              Закрытые
-            </SegmentedControl.Item>
-          </SegmentedControl>
-        </Cell>
-
-        {filteredOrders.length === 0 ? (
-          <Placeholder
-            header="Нет заказов"
-            description="Создайте первый заказ"
+    <div className="orders-page">
+      <div className="orders-page__filters">
+        <SegmentedControl>
+          <SegmentedControl.Item
+            selected={filter === 'all'}
+            onClick={() => setFilter('all')}
           >
-            <Button
-              size="m"
-              onClick={() => navigate('/orders/create')}
-            >
-              Создать заказ
-            </Button>
-          </Placeholder>
-        ) : (
-          filteredOrders.map((order) => (
-            <Cell
+            Все
+          </SegmentedControl.Item>
+          <SegmentedControl.Item
+            selected={filter === 'active'}
+            onClick={() => setFilter('active')}
+          >
+            Активные
+          </SegmentedControl.Item>
+          <SegmentedControl.Item
+            selected={filter === 'reserved'}
+            onClick={() => setFilter('reserved')}
+          >
+            Броня
+          </SegmentedControl.Item>
+          <SegmentedControl.Item
+            selected={filter === 'closed'}
+            onClick={() => setFilter('closed')}
+          >
+            Закрытые
+          </SegmentedControl.Item>
+        </SegmentedControl>
+      </div>
+
+      {filteredOrders.length === 0 ? (
+        <div className="orders-page__empty">
+          <div className="orders-page__empty-title">Нет заказов</div>
+          <div className="orders-page__empty-description">
+            Создайте первый заказ через таб "Создать"
+          </div>
+        </div>
+      ) : (
+        <div className="orders-page__cards">
+          {filteredOrders.map((order) => (
+            <div
               key={order.id}
+              className="order-card"
               onClick={() => navigate(`/orders/${order.id}`)}
-              subtitle={`${order.phoneNumber} • ${order.location}`}
-              after={
+            >
+              <div className="order-card__header">
+                <h3 className="order-card__title">{order.productName}</h3>
                 <Badge type={getStatusBadge(order.status).type}>
                   {getStatusBadge(order.status).label}
                 </Badge>
-              }
-              description={
-                <>
-                  <div>Начало: {formatDate(order.startDate)}</div>
-                  {order.endDate && (
-                    <div>Конец: {formatDate(order.endDate)}</div>
-                  )}
-                  <div>Цена: {order.pricePerDay}₽/день</div>
-                  {order.status === 'closed' && (
-                    <div>Выручка: {calculateRevenue(order)}₽</div>
-                  )}
-                </>
-              }
-            >
-              {order.productName}
-            </Cell>
-          ))
-        )}
-      </Section>
+              </div>
 
-      <Section>
-        <Cell Component="button" onClick={() => navigate('/orders/create')}>
-          <Button size="l" stretched>
-            Создать новый заказ
-          </Button>
-        </Cell>
-      </Section>
-    </List>
+              <div className="order-card__info">
+                <div className="order-card__info-item">
+                  📞 {order.phoneNumber}
+                </div>
+                <div className="order-card__info-item">
+                  📍 {order.location}
+                </div>
+                <div className="order-card__info-item">
+                  📅 {formatDate(order.startDate)}
+                  {order.endDate && ` - ${formatDate(order.endDate)}`}
+                </div>
+              </div>
+
+              <div className="order-card__footer">
+                <div className="order-card__price">{order.pricePerDay}₽/день</div>
+                {order.status === 'closed' && (
+                  <div className="order-card__revenue">
+                    Выручка: {calculateRevenue(order)}₽
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 };

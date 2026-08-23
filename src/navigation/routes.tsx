@@ -1,6 +1,5 @@
 import type { ComponentType, JSX } from 'react';
 
-import { IndexPage } from '@/pages/IndexPage/IndexPage';
 import { OrdersPage } from '@/pages/OrdersPage/OrdersPage';
 import { OrderDetailPage } from '@/pages/OrderDetailPage/OrderDetailPage';
 import { OrderFormPage } from '@/pages/OrderFormPage/OrderFormPage';
@@ -11,13 +10,14 @@ interface Route {
   Component: ComponentType;
   title?: string;
   icon?: JSX.Element;
+  showTabBar?: boolean;
 }
 
 export const routes: Route[] = [
-  { path: '/', Component: IndexPage, title: 'Главная' },
-  { path: '/orders', Component: OrdersPage, title: 'Заказы' },
-  { path: '/orders/create', Component: OrderFormPage, title: 'Создать заказ' },
-  { path: '/orders/:id', Component: OrderDetailPage, title: 'Детали заказа' },
-  { path: '/orders/:id/edit', Component: OrderFormPage, title: 'Редактировать заказ' },
-  { path: '/reports', Component: ReportsPage, title: 'Отчёты' },
+  { path: '/', Component: OrdersPage, title: 'Заказы', showTabBar: true },
+  { path: '/orders', Component: OrdersPage, title: 'Заказы', showTabBar: true },
+  { path: '/orders/create', Component: OrderFormPage, title: 'Создать заказ', showTabBar: true },
+  { path: '/orders/:id', Component: OrderDetailPage, title: 'Детали заказа', showTabBar: false },
+  { path: '/orders/:id/edit', Component: OrderFormPage, title: 'Редактировать заказ', showTabBar: false },
+  { path: '/reports', Component: ReportsPage, title: 'Отчёты', showTabBar: true },
 ];
