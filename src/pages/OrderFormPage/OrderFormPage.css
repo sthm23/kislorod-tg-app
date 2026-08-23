@@ -28,6 +28,28 @@
   border: 1px solid var(--tgui--separator_color, #e5e5ea);
 }
 
+/* Более контрастные плейсхолдеры для лучшей видимости */
+.order-form-page__form input::placeholder {
+  color: #a0a0a0 !important;
+  opacity: 1 !important;
+  font-size: 16px;
+}
+
+.order-form-page__form input::-webkit-input-placeholder {
+  color: #a0a0a0 !important;
+  opacity: 1 !important;
+}
+
+.order-form-page__form input::-moz-placeholder {
+  color: #a0a0a0 !important;
+  opacity: 1 !important;
+}
+
+.order-form-page__form input:-ms-input-placeholder {
+  color: #a0a0a0 !important;
+  opacity: 1 !important;
+}
+
 .order-form-page__actions {
   margin-top: 24px;
   display: flex;

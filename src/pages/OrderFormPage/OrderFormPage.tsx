@@ -141,6 +141,7 @@ export const OrderFormPage: FC = () => {
         <Input
           header="Дата начала *"
           type="date"
+          placeholder="дд.мм.гггг"
           value={formData.startDate}
           onChange={(e) =>
             setFormData({ ...formData, startDate: e.target.value })
@@ -150,6 +151,7 @@ export const OrderFormPage: FC = () => {
         <Input
           header="Дата конца (необязательно)"
           type="date"
+          placeholder="дд.мм.гггг"
           value={formData.endDate}
           onChange={(e) =>
             setFormData({ ...formData, endDate: e.target.value })
