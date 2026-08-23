@@ -15,39 +15,62 @@
 .order-form-page__form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  background: var(--tgui--secondary_bg_color, #f2f2f7);
-  padding: 16px;
-  border-radius: 16px;
+  gap: 16px;
 }
 
-.order-form-page__form > div {
+.order-form-page__field {
   background: var(--tgui--bg_color, #ffffff);
-  padding: 12px;
+  padding: 12px 16px;
   border-radius: 12px;
   border: 1px solid var(--tgui--separator_color, #e5e5ea);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.order-form-page__field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tgui--text_color, #000000);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Убираем внутренний padding у Input */
+.order-form-page__field > div {
+  margin: 0 !important;
 }
 
 /* Более контрастные плейсхолдеры для лучшей видимости */
 .order-form-page__form input::placeholder {
-  color: #a0a0a0 !important;
+  color: #999999 !important;
   opacity: 1 !important;
-  font-size: 16px;
+  font-size: 16px !important;
 }
 
 .order-form-page__form input::-webkit-input-placeholder {
-  color: #a0a0a0 !important;
+  color: #999999 !important;
   opacity: 1 !important;
+  font-size: 16px !important;
 }
 
 .order-form-page__form input::-moz-placeholder {
-  color: #a0a0a0 !important;
+  color: #999999 !important;
   opacity: 1 !important;
+  font-size: 16px !important;
 }
 
 .order-form-page__form input:-ms-input-placeholder {
-  color: #a0a0a0 !important;
+  color: #999999 !important;
   opacity: 1 !important;
+  font-size: 16px !important;
+}
+
+/* Стили для date input на iOS */
+.order-form-page__form input[type="date"]:not(:focus)::-webkit-datetime-edit {
+  color: #999999;
+}
+
+.order-form-page__form input[type="date"]:focus::-webkit-datetime-edit {
+  color: var(--tgui--text_color, #000000);
 }
 
 .order-form-page__actions {

@@ -110,66 +110,76 @@ export const OrderFormPage: FC = () => {
       )}
 
       <div className="order-form-page__form">
-        <Input
-          header="Название продукта *"
-          placeholder="Введите название"
-          value={formData.productName}
-          onChange={(e) =>
-            setFormData({ ...formData, productName: e.target.value })
-          }
-        />
+        <div className="order-form-page__field">
+          <div className="order-form-page__field-label">Название продукта *</div>
+          <Input
+            placeholder="Кислородный баллон 10L"
+            value={formData.productName}
+            onChange={(e) =>
+              setFormData({ ...formData, productName: e.target.value })
+            }
+          />
+        </div>
 
-        <Input
-          header="Номер телефона *"
-          type="tel"
-          placeholder="+7 (999) 123-45-67"
-          value={formData.phoneNumber}
-          onChange={(e) =>
-            setFormData({ ...formData, phoneNumber: e.target.value })
-          }
-        />
+        <div className="order-form-page__field">
+          <div className="order-form-page__field-label">Номер телефона *</div>
+          <Input
+            type="tel"
+            placeholder="+7 (999) 123-45-67"
+            value={formData.phoneNumber}
+            onChange={(e) =>
+              setFormData({ ...formData, phoneNumber: e.target.value })
+            }
+          />
+        </div>
 
-        <Input
-          header="Локация *"
-          placeholder="Адрес или место"
-          value={formData.location}
-          onChange={(e) =>
-            setFormData({ ...formData, location: e.target.value })
-          }
-        />
+        <div className="order-form-page__field">
+          <div className="order-form-page__field-label">Локация *</div>
+          <Input
+            placeholder="Москва, ул. Ленина 15"
+            value={formData.location}
+            onChange={(e) =>
+              setFormData({ ...formData, location: e.target.value })
+            }
+          />
+        </div>
 
-        <Input
-          header="Дата начала *"
-          type="date"
-          placeholder="дд.мм.гггг"
-          value={formData.startDate}
-          onChange={(e) =>
-            setFormData({ ...formData, startDate: e.target.value })
-          }
-        />
+        <div className="order-form-page__field">
+          <div className="order-form-page__field-label">Дата начала *</div>
+          <Input
+            type="date"
+            value={formData.startDate}
+            onChange={(e) =>
+              setFormData({ ...formData, startDate: e.target.value })
+            }
+          />
+        </div>
 
-        <Input
-          header="Дата конца (необязательно)"
-          type="date"
-          placeholder="дд.мм.гггг"
-          value={formData.endDate}
-          onChange={(e) =>
-            setFormData({ ...formData, endDate: e.target.value })
-          }
-        />
+        <div className="order-form-page__field">
+          <div className="order-form-page__field-label">Дата конца (необязательно)</div>
+          <Input
+            type="date"
+            value={formData.endDate}
+            onChange={(e) =>
+              setFormData({ ...formData, endDate: e.target.value })
+            }
+          />
+        </div>
 
-        <Input
-          header="Цена за день (₽) *"
-          type="number"
-          placeholder="1000"
-          value={formData.pricePerDay || ''}
-          onChange={(e) =>
-            setFormData({
-              ...formData,
-              pricePerDay: Number(e.target.value),
-            })
-          }
-        />
+        <div className="order-form-page__field">
+          <div className="order-form-page__field-label">Цена за день (₽) *</div>
+          <Input
+            type="number"
+            placeholder="1000"
+            value={formData.pricePerDay || ''}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                pricePerDay: Number(e.target.value),
+              })
+            }
+          />
+        </div>
       </div>
 
       <div className="order-form-page__actions">
