@@ -40,6 +40,17 @@
   flex: 1;
 }
 
+.order-card__badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .order-card__info {
   display: flex;
   flex-direction: column;

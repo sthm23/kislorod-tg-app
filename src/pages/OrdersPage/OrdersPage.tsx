@@ -3,7 +3,6 @@ import {
   Spinner,
   Button,
   SegmentedControl,
-  Badge,
 } from '@telegram-apps/telegram-ui';
 import { useNavigate } from 'react-router-dom';
 import { apiService } from '@/services/api.service';
@@ -41,14 +40,24 @@ export const OrdersPage: FC = () => {
     return order.status === filter;
   });
 
-  const getStatusBadge = (status: OrderStatus) => {
+  const getStatusLabel = (status: OrderStatus) => {
     const statusConfig = {
-      active: { label: 'Активный', type: 'number' as const },
-      reserved: { label: 'Забронирован', type: 'dot' as const },
-      closed: { label: 'Закрыт', type: 'dot' as const },
+      active: 'Активный',
+      reserved: 'Забронирован',
+      closed: 'Закрыт',
     };
 
     return statusConfig[status];
+  };
+
+  const getStatusColor = (status: OrderStatus) => {
+    const colorConfig = {
+      active: '#34D399',
+      reserved: '#60A5FA',
+      closed: '#94A3B8',
+    };
+
+    return colorConfig[status];
   };
 
   const formatDate = (dateString: string) => {
@@ -138,9 +147,12 @@ export const OrdersPage: FC = () => {
             >
               <div className="order-card__header">
                 <h3 className="order-card__title">{order.productName}</h3>
-                <Badge type={getStatusBadge(order.status).type}>
-                  {getStatusBadge(order.status).label}
-                </Badge>
+                <span
+                  className="order-card__badge"
+                  style={{ backgroundColor: getStatusColor(order.status) }}
+                >
+                  {getStatusLabel(order.status)}
+                </span>
               </div>
 
               <div className="order-card__info">

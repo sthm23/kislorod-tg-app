@@ -1,0 +1,148 @@
+.reports-page {
+  padding: 16px;
+}
+
+.reports-page__revenue-card {
+  background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+}
+
+.reports-page__revenue-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.reports-page__revenue-amount {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.reports-page__average {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.reports-page__average-label {
+  font-weight: 500;
+}
+
+.reports-page__average-value {
+  font-weight: 600;
+}
+
+.reports-page__stats-header {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tgui--text_color, #000000);
+  margin-bottom: 12px;
+}
+
+.reports-page__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reports-page__stat-card {
+  background: var(--tgui--secondary_bg_color, #f6f6f6);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reports-page__stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reports-page__stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.reports-page__stat-icon--total {
+  background: rgba(13, 148, 136, 0.15);
+}
+
+.reports-page__stat-icon--active {
+  background: rgba(52, 211, 153, 0.15);
+}
+
+.reports-page__stat-icon--reserved {
+  background: rgba(96, 165, 250, 0.15);
+}
+
+.reports-page__stat-icon--closed {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.reports-page__stat-percentage {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tgui--text_color, #000000);
+}
+
+.reports-page__stat-label {
+  font-size: 13px;
+  color: var(--tgui--subtitle_text_color, #8e8e93);
+  margin-bottom: 4px;
+}
+
+.reports-page__stat-count {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tgui--text_color, #000000);
+}
+
+.reports-page__refresh-button {
+  margin-top: 8px;
+}
+
+.reports-page__loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.reports-page__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.reports-page__error-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tgui--text_color, #000000);
+  margin-bottom: 8px;
+}
+
+.reports-page__error-description {
+  font-size: 14px;
+  color: var(--tgui--subtitle_text_color, #8e8e93);
+  margin-bottom: 20px;
+}

@@ -1,16 +1,13 @@
 import { FC, useEffect, useState } from 'react';
 import {
-  Section,
-  Cell,
-  List,
   Input,
   Button,
   Spinner,
-  Placeholder,
 } from '@telegram-apps/telegram-ui';
 import { useNavigate, useParams } from 'react-router-dom';
 import { apiService } from '@/services/api.service';
 import type { CreateOrderDto } from '@/types/order';
+import './OrderFormPage.css';
 
 export const OrderFormPage: FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -91,119 +88,92 @@ export const OrderFormPage: FC = () => {
 
   if (loading) {
     return (
-      <Placeholder header="Загрузка..." description="Получаем данные заказа">
+      <div className="order-form-page__loader">
         <Spinner size="l" />
-      </Placeholder>
+      </div>
     );
   }
 
   return (
-    <List>
-      <Section header={isEdit ? 'Редактировать заказ' : 'Создать заказ'}>
-        {error && (
-          <Cell subtitle="Ошибка">
-            <div style={{ color: 'var(--tgui--destructive_text_color)' }}>
-              {error}
-            </div>
-          </Cell>
-        )}
+    <div className="order-form-page">
+      {error && (
+        <div className="order-form-page__error">
+          {error}
+        </div>
+      )}
 
-        <Cell>
-          <Input
-            header="Название продукта *"
-            placeholder="Введите название"
-            value={formData.productName}
-            onChange={(e) =>
-              setFormData({ ...formData, productName: e.target.value })
-            }
-          />
-        </Cell>
+      <div className="order-form-page__form">
+        <Input
+          header="Название продукта *"
+          placeholder="Введите название"
+          value={formData.productName}
+          onChange={(e) =>
+            setFormData({ ...formData, productName: e.target.value })
+          }
+        />
 
-        <Cell>
-          <Input
-            header="Номер телефона *"
-            type="tel"
-            placeholder="+7 (999) 123-45-67"
-            value={formData.phoneNumber}
-            onChange={(e) =>
-              setFormData({ ...formData, phoneNumber: e.target.value })
-            }
-          />
-        </Cell>
+        <Input
+          header="Номер телефона *"
+          type="tel"
+          placeholder="+7 (999) 123-45-67"
+          value={formData.phoneNumber}
+          onChange={(e) =>
+            setFormData({ ...formData, phoneNumber: e.target.value })
+          }
+        />
 
-        <Cell>
-          <Input
-            header="Локация *"
-            placeholder="Адрес или место"
-            value={formData.location}
-            onChange={(e) =>
-              setFormData({ ...formData, location: e.target.value })
-            }
-          />
-        </Cell>
+        <Input
+          header="Локация *"
+          placeholder="Адрес или место"
+          value={formData.location}
+          onChange={(e) =>
+            setFormData({ ...formData, location: e.target.value })
+          }
+        />
 
-        <Cell>
-          <Input
-            header="Дата начала *"
-            type="date"
-            value={formData.startDate}
-            onChange={(e) =>
-              setFormData({ ...formData, startDate: e.target.value })
-            }
-          />
-        </Cell>
+        <Input
+          header="Дата начала *"
+          type="date"
+          value={formData.startDate}
+          onChange={(e) =>
+            setFormData({ ...formData, startDate: e.target.value })
+          }
+        />
 
-        <Cell>
-          <Input
-            header="Дата конца (необязательно)"
-            type="date"
-            value={formData.endDate}
-            onChange={(e) =>
-              setFormData({ ...formData, endDate: e.target.value })
-            }
-          />
-        </Cell>
+        <Input
+          header="Дата конца (необязательно)"
+          type="date"
+          value={formData.endDate}
+          onChange={(e) =>
+            setFormData({ ...formData, endDate: e.target.value })
+          }
+        />
 
-        <Cell>
-          <Input
-            header="Цена за день (₽) *"
-            type="number"
-            placeholder="1000"
-            value={formData.pricePerDay || ''}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                pricePerDay: Number(e.target.value),
-              })
-            }
-          />
-        </Cell>
-      </Section>
+        <Input
+          header="Цена за день (₽) *"
+          type="number"
+          placeholder="1000"
+          value={formData.pricePerDay || ''}
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              pricePerDay: Number(e.target.value),
+            })
+          }
+        />
+      </div>
 
-      <Section>
-        <Cell Component="button">
-          <Button
-            size="l"
-            stretched
-            onClick={handleSubmit}
-            loading={submitting}
-            disabled={submitting}
-          >
-            {isEdit ? 'Сохранить изменения' : 'Создать заказ'}
-          </Button>
-        </Cell>
-        <Cell Component="button">
-          <Button
-            size="l"
-            stretched
-            mode="outline"
-            onClick={() => navigate('/orders')}
-            disabled={submitting}
-          >
-            Отмена
-          </Button>
-        </Cell>
-      </Section>
-    </List>
+      <div className="order-form-page__actions">
+        <Button
+          size="l"
+          stretched
+          onClick={handleSubmit}
+          loading={submitting}
+          disabled={submitting}
+        >
+          {isEdit ? 'Сохранить изменения' : 'Создать заказ'}
+        </Button>
+      </div>
+    </div>
   );
 };

@@ -1,15 +1,12 @@
 import { FC, useEffect, useState } from 'react';
 import {
-  Section,
-  Cell,
-  List,
   Spinner,
-  Placeholder,
   Button,
 } from '@telegram-apps/telegram-ui';
 import { useNavigate, useParams } from 'react-router-dom';
 import { apiService } from '@/services/api.service';
 import type { Order } from '@/types/order';
+import './OrderDetailPage.css';
 
 export const OrderDetailPage: FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -73,64 +70,97 @@ export const OrderDetailPage: FC = () => {
 
   if (loading) {
     return (
-      <Placeholder header="Загрузка..." description="Получаем информацию о заказе">
+      <div className="order-detail-page__loader">
         <Spinner size="l" />
-      </Placeholder>
+      </div>
     );
   }
 
   if (error || !order) {
     return (
-      <Placeholder header="Ошибка" description={error || 'Заказ не найден'}>
-        <Button size="m" onClick={() => navigate('/orders')}>
-          Вернуться к списку
-        </Button>
-      </Placeholder>
+      <div className="order-detail-page">
+        <div className="order-detail-page__error">
+          <div className="order-detail-page__error-title">Ошибка</div>
+          <div className="order-detail-page__error-description">
+            {error || 'Заказ не найден'}
+          </div>
+        </div>
+      </div>
     );
   }
 
   return (
-    <List>
-      <Section header="Информация о заказе">
-        <Cell subtitle="Название продукта">{order.productName}</Cell>
-        <Cell subtitle="Номер телефона">{order.phoneNumber}</Cell>
-        <Cell subtitle="Локация">{order.location}</Cell>
-        <Cell subtitle="Дата начала">{formatDate(order.startDate)}</Cell>
-        {order.endDate && (
-          <Cell subtitle="Дата конца">{formatDate(order.endDate)}</Cell>
-        )}
-        <Cell subtitle="Цена за день">{order.pricePerDay}₽</Cell>
-        <Cell subtitle="Статус">
-          {order.status === 'active' && 'Активный'}
-          {order.status === 'reserved' && 'Забронирован'}
-          {order.status === 'closed' && 'Закрыт'}
-        </Cell>
-        {order.status === 'closed' && (
-          <Cell subtitle="Выручка">{calculateRevenue()}₽</Cell>
-        )}
-      </Section>
+    <div className="order-detail-page">
+      <div className="order-detail-page__info">
+        <div className="order-detail-page__info-item">
+          <div className="order-detail-page__info-label">Название продукта</div>
+          <div className="order-detail-page__info-value">{order.productName}</div>
+        </div>
 
-      <Section>
-        {order.status !== 'closed' && (
-          <>
-            <Cell Component="button" onClick={() => navigate(`/orders/${id}/edit`)}>
-              <Button size="l" stretched>
-                Редактировать
-              </Button>
-            </Cell>
-            <Cell Component="button" onClick={handleCloseOrder}>
-              <Button size="l" stretched mode="filled" style={{ backgroundColor: 'var(--tgui--destructive_text_color, #DC2626)', color: 'white' }}>
-                Закрыть заказ
-              </Button>
-            </Cell>
-          </>
+        <div className="order-detail-page__info-item">
+          <div className="order-detail-page__info-label">Номер телефона</div>
+          <div className="order-detail-page__info-value">{order.phoneNumber}</div>
+        </div>
+
+        <div className="order-detail-page__info-item">
+          <div className="order-detail-page__info-label">Локация</div>
+          <div className="order-detail-page__info-value">{order.location}</div>
+        </div>
+
+        <div className="order-detail-page__info-item">
+          <div className="order-detail-page__info-label">Дата начала</div>
+          <div className="order-detail-page__info-value">{formatDate(order.startDate)}</div>
+        </div>
+
+        {order.endDate && (
+          <div className="order-detail-page__info-item">
+            <div className="order-detail-page__info-label">Дата конца</div>
+            <div className="order-detail-page__info-value">{formatDate(order.endDate)}</div>
+          </div>
         )}
-        <Cell Component="button" onClick={() => navigate('/orders')}>
-          <Button size="l" stretched mode="outline">
-            Вернуться к списку
+
+        <div className="order-detail-page__info-item">
+          <div className="order-detail-page__info-label">Цена за день</div>
+          <div className="order-detail-page__info-value">{order.pricePerDay}₽</div>
+        </div>
+
+        <div className="order-detail-page__info-item">
+          <div className="order-detail-page__info-label">Статус</div>
+          <div className="order-detail-page__info-value">
+            {order.status === 'active' && 'Активный'}
+            {order.status === 'reserved' && 'Забронирован'}
+            {order.status === 'closed' && 'Закрыт'}
+          </div>
+        </div>
+
+        {order.status === 'closed' && (
+          <div className="order-detail-page__info-item">
+            <div className="order-detail-page__info-label">Выручка</div>
+            <div className="order-detail-page__info-value">{calculateRevenue()}₽</div>
+          </div>
+        )}
+      </div>
+
+      {order.status !== 'closed' && (
+        <div className="order-detail-page__actions">
+          <Button
+            size="l"
+            stretched
+            onClick={() => navigate(`/orders/${id}/edit`)}
+          >
+            Редактировать
           </Button>
-        </Cell>
-      </Section>
-    </List>
+          <Button
+            size="l"
+            stretched
+            mode="filled"
+            style={{ backgroundColor: '#DC2626', color: 'white' }}
+            onClick={handleCloseOrder}
+          >
+            Закрыть заказ
+          </Button>
+        </div>
+      )}
+    </div>
   );
 };

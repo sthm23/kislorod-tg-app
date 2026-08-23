@@ -1,15 +1,11 @@
 import { FC, useEffect, useState } from 'react';
 import {
-  Section,
-  Cell,
-  List,
   Spinner,
-  Placeholder,
   Button,
-  Card,
 } from '@telegram-apps/telegram-ui';
 import { apiService } from '@/services/api.service';
 import type { ReportData } from '@/types/order';
+import './ReportsPage.css';
 
 export const ReportsPage: FC = () => {
   const [report, setReport] = useState<ReportData | null>(null);
@@ -45,109 +41,107 @@ export const ReportsPage: FC = () => {
 
   if (loading) {
     return (
-      <Placeholder header="Загрузка..." description="Получаем отчёт">
+      <div className="reports-page__loader">
         <Spinner size="l" />
-      </Placeholder>
+      </div>
     );
   }
 
   if (error || !report) {
     return (
-      <Placeholder
-        header="Ошибка"
-        description={error || 'Не удалось получить отчёт'}
-      >
-        <Button size="m" onClick={loadReport}>
-          Попробовать снова
-        </Button>
-      </Placeholder>
+      <div className="reports-page">
+        <div className="reports-page__error">
+          <div className="reports-page__error-title">Ошибка</div>
+          <div className="reports-page__error-description">
+            {error || 'Не удалось получить отчёт'}
+          </div>
+          <Button size="m" onClick={loadReport}>
+            Попробовать снова
+          </Button>
+        </div>
+      </div>
     );
   }
 
   return (
-    <List>
-      <Section header="Общая статистика">
-        <Card style={{ padding: '16px', marginBottom: '16px' }}>
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-            }}
-          >
-            <div>
-              <div
-                style={{
-                  fontSize: '14px',
-                  color: 'var(--tgui--hint_color)',
-                  marginBottom: '4px',
-                }}
-              >
-                Общая выручка
-              </div>
-              <div
-                style={{
-                  fontSize: '28px',
-                  fontWeight: '600',
-                  color: 'var(--tgui--accent_text_color)',
-                }}
-              >
-                {formatCurrency(report.totalRevenue)}
-              </div>
-            </div>
+    <div className="reports-page">
+      <div className="reports-page__revenue-card">
+        <div className="reports-page__revenue-label">Общая выручка</div>
+        <div className="reports-page__revenue-amount">
+          {formatCurrency(report.totalRevenue)}
+        </div>
+        <div className="reports-page__average">
+          <span className="reports-page__average-label">Средний чек:</span>
+          <span className="reports-page__average-value">
+            {formatCurrency(report.averageOrderValue)}
+          </span>
+        </div>
+      </div>
 
-            <div>
-              <div
-                style={{
-                  fontSize: '14px',
-                  color: 'var(--tgui--hint_color)',
-                  marginBottom: '4px',
-                }}
-              >
-                Средний чек
-              </div>
-              <div
-                style={{
-                  fontSize: '20px',
-                  fontWeight: '500',
-                }}
-              >
-                {formatCurrency(report.averageOrderValue)}
-              </div>
+      <div className="reports-page__stats-header">Заказы по статусам</div>
+
+      <div className="reports-page__stats-grid">
+        <div className="reports-page__stat-card">
+          <div className="reports-page__stat-header">
+            <div className="reports-page__stat-icon reports-page__stat-icon--total">
+              📊
             </div>
           </div>
-        </Card>
-      </Section>
+          <div className="reports-page__stat-label">Всего заказов</div>
+          <div className="reports-page__stat-count">{report.totalOrders}</div>
+        </div>
 
-      <Section header="Заказы по статусам">
-        <Cell subtitle="Всего заказов">{report.totalOrders}</Cell>
-        <Cell
-          subtitle="Активных"
-          description={`${report.activeOrders} заказов`}
-        >
-          {((report.activeOrders / report.totalOrders) * 100).toFixed(0)}%
-        </Cell>
-        <Cell
-          subtitle="Забронировано"
-          description={`${report.reservedOrders} заказов`}
-        >
-          {((report.reservedOrders / report.totalOrders) * 100).toFixed(0)}%
-        </Cell>
-        <Cell
-          subtitle="Закрыто"
-          description={`${report.closedOrders} заказов`}
-        >
-          {((report.closedOrders / report.totalOrders) * 100).toFixed(0)}%
-        </Cell>
-      </Section>
+        <div className="reports-page__stat-card">
+          <div className="reports-page__stat-header">
+            <div className="reports-page__stat-icon reports-page__stat-icon--active">
+              ✅
+            </div>
+            <div className="reports-page__stat-percentage">
+              {report.totalOrders > 0
+                ? ((report.activeOrders / report.totalOrders) * 100).toFixed(0)
+                : 0}%
+            </div>
+          </div>
+          <div className="reports-page__stat-label">Активных</div>
+          <div className="reports-page__stat-count">{report.activeOrders} заказов</div>
+        </div>
 
-      <Section>
-        <Cell Component="button">
-          <Button size="l" stretched onClick={loadReport}>
-            Обновить отчёт
-          </Button>
-        </Cell>
-      </Section>
-    </List>
+        <div className="reports-page__stat-card">
+          <div className="reports-page__stat-header">
+            <div className="reports-page__stat-icon reports-page__stat-icon--reserved">
+              📅
+            </div>
+            <div className="reports-page__stat-percentage">
+              {report.totalOrders > 0
+                ? ((report.reservedOrders / report.totalOrders) * 100).toFixed(0)
+                : 0}%
+            </div>
+          </div>
+          <div className="reports-page__stat-label">Забронировано</div>
+          <div className="reports-page__stat-count">{report.reservedOrders} заказов</div>
+        </div>
+
+        <div className="reports-page__stat-card">
+          <div className="reports-page__stat-header">
+            <div className="reports-page__stat-icon reports-page__stat-icon--closed">
+              ✔️
+            </div>
+            <div className="reports-page__stat-percentage">
+              {report.totalOrders > 0
+                ? ((report.closedOrders / report.totalOrders) * 100).toFixed(0)
+                : 0}%
+            </div>
+          </div>
+          <div className="reports-page__stat-label">Закрыто</div>
+          <div className="reports-page__stat-count">{report.closedOrders} заказов</div>
+        </div>
+      </div>
+
+      <div className="reports-page__refresh-button">
+        <Button size="l" stretched onClick={loadReport}>
+          🔄 Обновить отчёт
+        </Button>
+      </div>
+    </div>
   );
 };
