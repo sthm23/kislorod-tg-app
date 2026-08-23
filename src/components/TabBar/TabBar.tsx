@@ -1,11 +1,42 @@
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { FixedLayout, Tabbar } from '@telegram-apps/telegram-ui';
+import { Tabbar } from '@telegram-apps/telegram-ui';
 import './TabBar.css';
+
+// Hook для отслеживания safe area inset
+const useSafeAreaInset = () => {
+  const [insetBottom, setInsetBottom] = useState(20); // Fallback 20px
+
+  useEffect(() => {
+    const updateInset = () => {
+      const tg = (window as any).Telegram?.WebApp;
+      if (tg?.safeAreaInset?.bottom) {
+        setInsetBottom(tg.safeAreaInset.bottom);
+      }
+    };
+
+    const tg = (window as any).Telegram?.WebApp;
+    if (tg) {
+      // Подписываемся на изменения viewport
+      tg.onEvent?.('viewportChanged', updateInset);
+      updateInset(); // Начальное значение
+
+      // Форсируем expand для корректного viewport
+      tg.expand?.();
+    }
+
+    return () => {
+      tg?.offEvent?.('viewportChanged', updateInset);
+    };
+  }, []);
+
+  return insetBottom;
+};
 
 export const TabBar: FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const safeInset = useSafeAreaInset();
 
   const getActiveTab = () => {
     if (location.pathname === '/orders/create') return 'create';
@@ -16,11 +47,18 @@ export const TabBar: FC = () => {
   const activeTab = getActiveTab();
 
   return (
-    <FixedLayout
-      vertical="bottom"
+    <div
+      className="tabbar-wrapper"
       style={{
-        // Pad above the mobile device home indicator / safe area
-        paddingBottom: 'var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))'
+        position: 'fixed',
+        bottom: '30px',
+        left: 0,
+        right: 0,
+        zIndex: 9999,
+        paddingBottom: `${safeInset}px`,
+        background: 'var(--tgui--bg_color, #ffffff)',
+        borderTop: '1px solid var(--tgui--separator_color, #e5e5ea)',
+        boxShadow: '0 -2px 10px rgba(0, 0, 0, 0.08)'
       }}
     >
       <Tabbar>
@@ -107,6 +145,6 @@ export const TabBar: FC = () => {
           </svg>
         </Tabbar.Item>
       </Tabbar>
-    </FixedLayout>
+    </div>
   );
 };

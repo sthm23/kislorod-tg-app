@@ -13,7 +13,7 @@ import {
 
 import { routes } from '@/navigation/routes.tsx';
 import { Layout } from '@/components/Layout';
-import { TabBar } from '@/components/TabBar';
+import { TabBarAlternative as TabBar } from '@/components/TabBar/TabBar.alternative';
 
 function BackButtonManipulator() {
   const location = useLocation();

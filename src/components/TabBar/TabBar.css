@@ -1,1 +1,13 @@
-/* FixedLayout handles positioning, only need visual styles */
+/* Fixed wrapper for tabbar - inline styles take precedence */
+.tabbar-wrapper {
+  position: fixed !important;
+  bottom: 30px !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* Ensure Telegram UI components don't override */
+.tabbar-wrapper * {
+  position: relative !important;
+}
