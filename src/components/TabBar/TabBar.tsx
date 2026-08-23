@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Tabbar } from '@telegram-apps/telegram-ui';
+import { FixedLayout, Tabbar } from '@telegram-apps/telegram-ui';
 import './TabBar.css';
 
 export const TabBar: FC = () => {
@@ -16,7 +16,13 @@ export const TabBar: FC = () => {
   const activeTab = getActiveTab();
 
   return (
-    <div className="tabbar-container">
+    <FixedLayout
+      vertical="bottom"
+      style={{
+        // Pad above the mobile device home indicator / safe area
+        paddingBottom: 'var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))'
+      }}
+    >
       <Tabbar>
         <Tabbar.Item
           text="Заказы"
@@ -101,6 +107,6 @@ export const TabBar: FC = () => {
           </svg>
         </Tabbar.Item>
       </Tabbar>
-    </div>
+    </FixedLayout>
   );
 };

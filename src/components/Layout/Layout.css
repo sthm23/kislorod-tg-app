@@ -33,5 +33,6 @@
 }
 
 .layout__content--with-tabs {
-  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0));
+  /* Tab bar height (56px) + safe area + extra spacing */
+  padding-bottom: calc(56px + var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 16px);
 }
