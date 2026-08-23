@@ -18,14 +18,16 @@ export const OrderFormPage: FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [formData, setFormData] = useState<CreateOrderDto>({
+  const initialFormData: CreateOrderDto = {
     productName: '',
     startDate: new Date().toISOString().split('T')[0],
     endDate: '',
     pricePerDay: 0,
     phoneNumber: '',
     location: '',
-  });
+  };
+
+  const [formData, setFormData] = useState<CreateOrderDto>(initialFormData);
 
   useEffect(() => {
     if (isEdit && id) {
@@ -52,6 +54,11 @@ export const OrderFormPage: FC = () => {
     }
 
     setLoading(false);
+  };
+
+  const handleReset = () => {
+    setFormData(initialFormData);
+    setError(null);
   };
 
   const handleSubmit = async () => {
@@ -173,6 +180,17 @@ export const OrderFormPage: FC = () => {
         >
           {isEdit ? 'Сохранить изменения' : 'Создать заказ'}
         </Button>
+        {!isEdit && (
+          <Button
+            size="l"
+            stretched
+            mode="outline"
+            onClick={handleReset}
+            disabled={submitting}
+          >
+            Сбросить
+          </Button>
+        )}
       </div>
     </div>
   );

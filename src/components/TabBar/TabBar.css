@@ -1,10 +1,12 @@
 .tabbar-container {
   position: fixed;
-  bottom: 0;
+  bottom: 12px;
   left: 0;
   right: 0;
   z-index: 100;
   background: var(--tgui--bg_color, #ffffff);
   border-top: 1px solid var(--tgui--separator_color, #e5e5ea);
   padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 16px 16px 0 0;
 }

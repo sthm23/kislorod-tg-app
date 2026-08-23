@@ -126,7 +126,7 @@ export const OrderDetailPage: FC = () => {
 
         <div className="order-detail-page__info-item">
           <div className="order-detail-page__info-label">Статус</div>
-          <div className="order-detail-page__info-value">
+          <div className={`order-detail-page__status order-detail-page__status--${order.status}`}>
             {order.status === 'active' && 'Активный'}
             {order.status === 'reserved' && 'Забронирован'}
             {order.status === 'closed' && 'Закрыт'}
