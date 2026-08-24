@@ -25,12 +25,11 @@ export const OrderDetailPage: FC = () => {
     setLoading(true);
     setError(null);
 
-    const response = await apiService.getOrderById(orderId);
-
-    if (response.error) {
-      setError(response.error.message);
-    } else if (response.data) {
-      setOrder(response.data.order);
+    try {
+      const order = await apiService.getOrderById(orderId);
+      setOrder(order);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось загрузить заказ');
     }
 
     setLoading(false);
@@ -39,15 +38,14 @@ export const OrderDetailPage: FC = () => {
   const handleCloseOrder = async () => {
     if (!order || !id) return;
 
-    const response = await apiService.updateOrder(id, {
-      status: 'closed',
-      endDate: new Date().toISOString(),
-    });
-
-    if (response.error) {
-      setError(response.error.message);
-    } else if (response.data) {
-      setOrder(response.data.order);
+    try {
+      const updatedOrder = await apiService.updateOrder(id, {
+        status: 'CLOSED',
+        endDate: new Date().toISOString(),
+      });
+      setOrder(updatedOrder);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось закрыть заказ');
     }
   };
 
@@ -126,14 +124,14 @@ export const OrderDetailPage: FC = () => {
 
         <div className="order-detail-page__info-item">
           <div className="order-detail-page__info-label">Статус</div>
-          <div className={`order-detail-page__status order-detail-page__status--${order.status}`}>
-            {order.status === 'active' && 'Активный'}
-            {order.status === 'reserved' && 'Забронирован'}
-            {order.status === 'closed' && 'Закрыт'}
+          <div className={`order-detail-page__status order-detail-page__status--${order.status.toLowerCase()}`}>
+            {order.status === 'ACTIVE' && 'Активный'}
+            {order.status === 'RESERVED' && 'Забронирован'}
+            {order.status === 'CLOSED' && 'Закрыт'}
           </div>
         </div>
 
-        {order.status === 'closed' && (
+        {order.status === 'CLOSED' && (
           <div className="order-detail-page__info-item">
             <div className="order-detail-page__info-label">Выручка</div>
             <div className="order-detail-page__info-value">{calculateRevenue()}₽</div>
@@ -141,7 +139,7 @@ export const OrderDetailPage: FC = () => {
         )}
       </div>
 
-      {order.status !== 'closed' && (
+      {order.status !== 'CLOSED' && (
         <div className="order-detail-page__actions">
           <Button
             size="l"

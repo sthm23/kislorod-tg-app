@@ -24,12 +24,11 @@ export const OrdersPage: FC = () => {
     setLoading(true);
     setError(null);
 
-    const response = await apiService.getOrders();
-
-    if (response.error) {
-      setError(response.error.message);
-    } else if (response.data) {
-      setOrders(response.data.orders);
+    try {
+      const orders = await apiService.getMyOrders();
+      setOrders(orders);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось загрузить заказы');
     }
 
     setLoading(false);
@@ -42,9 +41,9 @@ export const OrdersPage: FC = () => {
 
   const getStatusLabel = (status: OrderStatus) => {
     const statusConfig = {
-      active: 'Активный',
-      reserved: 'Забронирован',
-      closed: 'Закрыт',
+      ACTIVE: 'Активный',
+      RESERVED: 'Забронирован',
+      CLOSED: 'Закрыт',
     };
 
     return statusConfig[status];
@@ -52,9 +51,9 @@ export const OrdersPage: FC = () => {
 
   const getStatusColor = (status: OrderStatus) => {
     const colorConfig = {
-      active: '#34D399',
-      reserved: '#60A5FA',
-      closed: '#94A3B8',
+      ACTIVE: '#34D399',
+      RESERVED: '#60A5FA',
+      CLOSED: '#94A3B8',
     };
 
     return colorConfig[status];
@@ -110,20 +109,20 @@ export const OrdersPage: FC = () => {
             Все
           </SegmentedControl.Item>
           <SegmentedControl.Item
-            selected={filter === 'active'}
-            onClick={() => setFilter('active')}
+            selected={filter === 'ACTIVE'}
+            onClick={() => setFilter('ACTIVE')}
           >
             Активные
           </SegmentedControl.Item>
           <SegmentedControl.Item
-            selected={filter === 'reserved'}
-            onClick={() => setFilter('reserved')}
+            selected={filter === 'RESERVED'}
+            onClick={() => setFilter('RESERVED')}
           >
             Броня
           </SegmentedControl.Item>
           <SegmentedControl.Item
-            selected={filter === 'closed'}
-            onClick={() => setFilter('closed')}
+            selected={filter === 'CLOSED'}
+            onClick={() => setFilter('CLOSED')}
           >
             Закрытые
           </SegmentedControl.Item>
@@ -170,7 +169,7 @@ export const OrdersPage: FC = () => {
 
               <div className="order-card__footer">
                 <div className="order-card__price">{order.pricePerDay}₽/день</div>
-                {order.status === 'closed' && (
+                {order.status === 'CLOSED' && (
                   <div className="order-card__revenue">
                     Выручка: {calculateRevenue(order)}₽
                   </div>

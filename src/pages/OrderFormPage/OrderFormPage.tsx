@@ -7,6 +7,7 @@ import {
 import { useNavigate, useParams } from 'react-router-dom';
 import { apiService } from '@/services/api.service';
 import type { CreateOrderDto } from '@/types/order';
+import { ORDER_STATUS } from '@/types/order';
 import './OrderFormPage.css';
 
 export const OrderFormPage: FC = () => {
@@ -25,6 +26,7 @@ export const OrderFormPage: FC = () => {
     pricePerDay: 0,
     phoneNumber: '',
     location: '',
+    status: ORDER_STATUS.ACTIVE,
   };
 
   const [formData, setFormData] = useState<CreateOrderDto>(initialFormData);
@@ -37,12 +39,8 @@ export const OrderFormPage: FC = () => {
 
   const loadOrder = async (orderId: string) => {
     setLoading(true);
-    const response = await apiService.getOrderById(orderId);
-
-    if (response.error) {
-      setError(response.error.message);
-    } else if (response.data) {
-      const order = response.data.order;
+    try {
+      const order = await apiService.getOrderById(orderId);
       setFormData({
         productName: order.productName,
         startDate: order.startDate.split('T')[0],
@@ -50,9 +48,11 @@ export const OrderFormPage: FC = () => {
         pricePerDay: order.pricePerDay,
         phoneNumber: order.phoneNumber,
         location: order.location,
+        status: order.status,
       });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось загрузить заказ');
     }
-
     setLoading(false);
   };
 
@@ -75,21 +75,23 @@ export const OrderFormPage: FC = () => {
     setSubmitting(true);
     setError(null);
 
-    const dataToSubmit = {
+    const dataToSubmit: CreateOrderDto = {
       ...formData,
       startDate: new Date(formData.startDate).toISOString(),
       endDate: formData.endDate ? new Date(formData.endDate).toISOString() : undefined,
+      status: ORDER_STATUS.ACTIVE, // Default status for new orders
     };
 
-    const response = isEdit && id
-      ? await apiService.updateOrder(id, dataToSubmit)
-      : await apiService.createOrder(dataToSubmit);
-
-    if (response.error) {
-      setError(response.error.message);
-      setSubmitting(false);
-    } else {
+    try {
+      if (isEdit && id) {
+        await apiService.updateOrder(id, dataToSubmit);
+      } else {
+        await apiService.createOrder(dataToSubmit);
+      }
       navigate('/orders');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось сохранить заказ');
+      setSubmitting(false);
     }
   };
 

@@ -20,12 +20,11 @@ export const ReportsPage: FC = () => {
     setLoading(true);
     setError(null);
 
-    const response = await apiService.getReport();
-
-    if (response.error) {
-      setError(response.error.message);
-    } else if (response.data) {
-      setReport(response.data);
+    try {
+      const report = await apiService.getReport();
+      setReport(report);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Не удалось получить отчёт');
     }
 
     setLoading(false);
